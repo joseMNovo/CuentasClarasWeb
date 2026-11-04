@@ -1,6 +1,6 @@
 from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 import uvicorn
 import os
 import sys
@@ -17,6 +17,15 @@ app.mount("/js", StaticFiles(directory="js"), name="js")
 app.mount("/json", StaticFiles(directory="json"), name="json")
 app.mount("/img", StaticFiles(directory="img"), name="img")
 
+# Evita que el navegador sirva una versión cacheada vieja de las páginas HTML
+@app.middleware("http")
+async def no_cache_html(request: Request, call_next):
+    response = await call_next(request)
+    content_type = response.headers.get("content-type", "")
+    if content_type.startswith("text/html"):
+        response.headers["Cache-Control"] = "no-cache"
+    return response
+
 # Ruta principal para servir el landing.html
 @app.get("/")
 def root():
@@ -25,6 +34,11 @@ def root():
 @app.get("/index")
 def index():
     return FileResponse(os.path.join("html", "index.html"))
+
+# Compatibilidad con links viejos al botón "Ingresar" que apuntaban a /index.html
+@app.get("/index.html", include_in_schema=False)
+def index_html_redirect():
+    return RedirectResponse(url="/index", status_code=301)
 
 @app.post("/api/calcular")
 async def api_calcular(request: Request):
