@@ -5,7 +5,7 @@ from loguru import logger
 
 # Ruta absoluta al archivo JSON
 BASE_DIR = os.path.dirname(__file__)  # /.../CUENTASCLARASWEB/python
-HISTORIAL_FILE = os.path.abspath(os.path.join(BASE_DIR, "..", "json", "historial_cuentas.json"))
+HISTORIAL_FILE = os.path.abspath(os.path.join(BASE_DIR, "..", "data", "historial_cuentas.json"))
 
 
 # Crear historial_cuentas.json vacío si no existe

@@ -22,6 +22,10 @@ app.mount("/img", StaticFiles(directory="img"), name="img")
 def root():
     return FileResponse(os.path.join("html", "landing.html"))
 
+@app.get("/index")
+def index():
+    return FileResponse(os.path.join("html", "index.html"))
+
 @app.post("/api/calcular")
 async def api_calcular(request: Request):
     data = await request.json()
