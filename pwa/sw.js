@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cuentas-claras-v4';
+const CACHE_NAME = 'cuentas-claras-v5';
 const PRECACHE_URLS = [
   '/',
   '/index',

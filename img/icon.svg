@@ -11,5 +11,5 @@
  <g clip-path="url(#R)" transform="translate(10 0)"><circle cx="256" cy="256" r="160" fill="url(#g)"/></g>
  <g clip-path="url(#L)" transform="translate(-10 0)"><circle cx="256" cy="256" r="128" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="10"/></g>
  <g clip-path="url(#R)" transform="translate(10 0)"><circle cx="256" cy="256" r="128" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="10"/></g>
- <text x="256" y="330" font-family="DejaVu Sans" font-weight="bold" font-size="210" fill="#fff" text-anchor="middle">$</text>
+ <text x="256" y="330" font-family="'DejaVu Sans', Helvetica, Arial, Roboto, sans-serif" font-weight="bold" font-size="210" fill="#fff" text-anchor="middle">$</text>
 </g></g></svg>
