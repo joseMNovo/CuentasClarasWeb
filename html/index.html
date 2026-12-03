@@ -5,7 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cuentas Claras</title>
     <link rel="stylesheet" href="/css/index.css">
-    <link rel="icon" type="image/png" href="/img/cuentas_claras_icon.png">
+    <link rel="icon" type="image/svg+xml" href="/img/icon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+    <meta name="theme-color" content="#1e1e1e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Cuentas Claras">
 </head>
 <body>
     <div class="calculator-container">
@@ -14,7 +20,7 @@
             <div class="tab inactive" data-tab="history">Historial</div>
         </div> -->
         
-        <h1>CUENTAS CLARAS</h1>
+        <h1><img src="/img/icon-192.png" alt="" class="app-logo">CUENTAS CLARAS</h1>
         
         <!-- Calculator Section -->
         <div class="calculator-section active" id="calculator-section">
@@ -79,7 +85,7 @@
         <div class="footer" id="cat-footer">
             <!-- Content will be populated by JavaScript -->
         </div>
-        <div class="version-footer">Versión: 1.2.3</div>
+        <div class="version-footer">Versión: 1.2.4</div>
     </div>
 
     <!-- Modal para modificar sueldos -->
@@ -136,6 +142,7 @@
     <div class="by-giuseppe">By Giuseppe 🧉</div>
 
     <script src="/js/app.js"></script>
+    <script src="/js/pwa.js"></script>
 
 </body>
 </html>

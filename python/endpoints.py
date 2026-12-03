@@ -40,6 +40,16 @@ def index():
 def index_html_redirect():
     return RedirectResponse(url="/index", status_code=301)
 
+# Manifest y service worker del PWA, servidos en la raíz para que el service worker
+# controle todo el sitio
+@app.get("/manifest.json", include_in_schema=False)
+def pwa_manifest():
+    return FileResponse(os.path.join("pwa", "manifest.json"), media_type="application/manifest+json")
+
+@app.get("/sw.js", include_in_schema=False)
+def pwa_service_worker():
+    return FileResponse(os.path.join("pwa", "sw.js"), media_type="application/javascript")
+
 @app.post("/api/calcular")
 async def api_calcular(request: Request):
     data = await request.json()

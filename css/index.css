@@ -54,6 +54,10 @@ body {
 }
 
 h1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     text-align: center;
     font-size: 16px;
     font-weight: 600;
@@ -61,6 +65,13 @@ h1 {
     letter-spacing: 2px;
     color: #f0f0f0;
     opacity: 0.9;
+}
+
+.app-logo {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    flex-shrink: 0;
 }
 
 /* Calculator Styles */
