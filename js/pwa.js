@@ -11,6 +11,13 @@
     });
   }
 
+  function isMobileDevice() {
+    if (navigator.userAgentData && typeof navigator.userAgentData.mobile === 'boolean') {
+      return navigator.userAgentData.mobile;
+    }
+    return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  }
+
   let deferredPrompt = null;
   let installButton = null;
 
@@ -51,6 +58,7 @@
   window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
     deferredPrompt = event;
+    if (!isMobileDevice()) return;
     if (!installButton) installButton = createInstallButton();
     installButton.style.display = 'block';
   });
